@@ -1,0 +1,201 @@
+﻿<Window x:Class="Calculator.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Calculator"
+        mc:Ignorable="d"
+        Title="Калькулятор" Height="450" Width="300"
+        
+        
+        
+        Background="{DynamicResource backgroundColor}" Loaded="Window_Loaded">
+    <Grid x:Name="MainGrid" Background="{DynamicResource backgroundColor}" >
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="20"/>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="*"/>
+
+        </Grid.RowDefinitions>
+
+        <!--<Button Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" Height="20" VerticalAlignment="Top" x:Name="TrigButton" Content="Тригонометрия" Click="TrigButton_Click"
+                Template="{StaticResource btnTemplate}" Style="{DynamicResource buttonStyleDarkness}"/>
+
+        --><!-- Popup с кнопками --><!--
+        <Popup x:Name="TrigPopup" PlacementTarget="{Binding ElementName=TrigButton}" Placement="Bottom" StaysOpen="False">
+            <Border Background="{DynamicResource backgroundColor}" BorderBrush="Gray" BorderThickness="1" Padding="5">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="2^nd" 
+                                Template="{StaticResource btnTemplate}"
+                                Style="{DynamicResource buttonStyleLighter}"
+                                Width="50"
+                                Height="50"
+                                Margin="1"/>
+                        <Button Content="sin" 
+                                Template="{StaticResource btnTemplate}"
+                                Style="{DynamicResource buttonStyleLighter}"
+                                Width="50"
+                                Height="50"
+                                Margin="1"/>
+                        <Button Content="cos" 
+                                Template="{StaticResource btnTemplate}"
+                                Style="{DynamicResource buttonStyleLighter}"
+                                Width="50"
+                                Height="50"
+                                Margin="1"/>
+                        <Button Content="tan" 
+                                Template="{StaticResource btnTemplate}"
+                                Style="{DynamicResource buttonStyleLighter}"
+                                Width="50"
+                                Height="50"
+                                Margin="1"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="hyp" 
+                                Template="{StaticResource btnTemplate}"
+                                Style="{DynamicResource buttonStyleLighter}"
+                                Width="50"
+                                Height="50"
+                                Margin="1"/>
+                        <Button Content="sec" 
+                                Template="{StaticResource btnTemplate}"
+                                Style="{DynamicResource buttonStyleLighter}"
+                                Width="50"
+                                Height="50"
+                                Margin="1"/>
+                        <Button Content="csc" 
+                                Template="{StaticResource btnTemplate}"
+                                Style="{DynamicResource buttonStyleLighter}"
+                                Width="50"
+                                Height="50"
+                                Margin="1"/>
+                        <Button Content="cot" 
+                                Template="{StaticResource btnTemplate}"
+                                Style="{DynamicResource buttonStyleLighter}"
+                                Width="50"
+                                Height="50"
+                                Margin="1"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Popup>-->
+
+        <!--<Button Grid.Column="0" Grid.Row="8" Click="Number_Click"
+                Template="{StaticResource btnTemplate}"
+                Style="{DynamicResource buttonStyleLighter}">1</Button>
+        <Button Grid.Column="1" Grid.Row="8" Click="Number_Click"
+                Template="{StaticResource btnTemplate}"
+                Style="{DynamicResource buttonStyleLighter}">2</Button>
+        <Button Grid.Column="2" Grid.Row="8" Click="Number_Click"
+                Template="{StaticResource btnTemplate}"
+                Style="{DynamicResource buttonStyleLighter}">3</Button>
+        <Button Grid.Column="0" Grid.Row="7" Click="Number_Click"
+                Template="{StaticResource btnTemplate}"
+                Style="{DynamicResource buttonStyleLighter}">4</Button>
+        <Button Grid.Column="1" Grid.Row="7" Click="Number_Click"
+                Template="{StaticResource btnTemplate}"
+                Style="{DynamicResource buttonStyleLighter}">5</Button>
+        <Button Grid.Column="2" Grid.Row="7" Click="Number_Click"
+                Template="{StaticResource btnTemplate}"
+                Style="{DynamicResource buttonStyleLighter}">6</Button>
+        <Button Grid.Column="0" Grid.Row="6" Click="Number_Click"
+                Template="{StaticResource btnTemplate}"
+                Style="{DynamicResource buttonStyleLighter}">7</Button>
+        <Button Grid.Column="1" Grid.Row="6" Click="Number_Click"
+                Template="{StaticResource btnTemplate}"
+                Style="{DynamicResource buttonStyleLighter}">8</Button>
+        <Button Grid.Column="2" Grid.Row="6" Click="Number_Click"
+                Template="{StaticResource btnTemplate}"
+                Style="{DynamicResource buttonStyleLighter}">9</Button>
+        <Button Grid.Column="1" Grid.Row="9" Click="Number_Click"
+                Template="{StaticResource btnTemplate}"
+                Style="{DynamicResource buttonStyleLighter}">0</Button>
+
+        <Button Grid.Column="0" Grid.Row="4" Click="Operation_Click"
+                Template="{StaticResource btnTemplate}"
+                Style="{DynamicResource buttonStyleDarkness}">%</Button>
+        <Button Grid.Column="0" Grid.Row="5"
+                Template="{StaticResource btnTemplate}"
+                Style="{DynamicResource buttonStyleDarkness}">¹/x</Button>
+        <Button Grid.Column="1" Grid.Row="4"
+                Template="{StaticResource btnTemplate}"
+                Style="{DynamicResource buttonStyleDarkness}">CE</Button>
+        <Button Grid.Column="1" Grid.Row="5"
+                Template="{StaticResource btnTemplate}"
+                Style="{DynamicResource buttonStyleDarkness}">x²</Button>
+        <Button Grid.Column="2" Grid.Row="4" Click="Delete_Click"
+                Template="{StaticResource btnTemplate}"
+                Style="{DynamicResource buttonStyleDarkness}">C</Button>
+        <Button Grid.Column="2" Grid.Row="5"
+               Template="{StaticResource btnTemplate}"
+                Style="{DynamicResource buttonStyleDarkness}">²√x</Button>
+        <Button Grid.Column="3" Grid.Row="4"
+               Template="{StaticResource btnTemplate}"
+                Style="{DynamicResource buttonStyleDarkness}">⌫</Button>
+        <Button Grid.Column="3" Grid.Row="5" Click="Operation_Click"
+               Template="{StaticResource btnTemplate}"
+                Style="{DynamicResource buttonStyleDarkness}">÷</Button>
+        <Button Grid.Column="3" Grid.Row="6" Click="Operation_Click"
+               Template="{StaticResource btnTemplate}"
+                Style="{DynamicResource buttonStyleDarkness}">×</Button>
+        <Button Grid.Column="3" Grid.Row="7" Click="Operation_Click"
+               Template="{StaticResource btnTemplate}"
+                Style="{DynamicResource buttonStyleDarkness}">-</Button>
+        <Button Grid.Column="3" Grid.Row="8" Click="Operation_Click"
+               Template="{StaticResource btnTemplate}"
+                Style="{DynamicResource buttonStyleDarkness}">+</Button>
+        <Button Grid.Column="3" Grid.Row="9" Click="EqualsButton_Click"
+               Template="{StaticResource btnTemplate}"
+                Style="{DynamicResource buttonStyleYellow}"> = </Button>
+        <Button Grid.Column="2" Grid.Row="9"
+               Template="{StaticResource btnTemplate}"
+                Style="{DynamicResource buttonStyleLighter}">,</Button>
+        <Button Grid.Column="0" Grid.Row="9"
+                Template="{StaticResource btnTemplate}"
+                Style="{DynamicResource buttonStyleLighter}">+/-</Button>-->
+
+        <TextBlock x:Name="OutputText" Grid.Column="0" Grid.Row="2" Grid.ColumnSpan="4" Grid.RowSpan="2"
+                   VerticalAlignment="Center" HorizontalAlignment="Right" FontSize="30" Margin="0, 0, 10, 0" Background="{DynamicResource backgroundColor}" Foreground="{DynamicResource textColor}">0</TextBlock>
+
+        <TextBlock x:Name="OperatorsText" Grid.Column="4" Grid.Row="1"
+                   HorizontalAlignment="Right" VerticalAlignment="Center"
+                   Foreground="{DynamicResource textColor}"></TextBlock>
+        
+        <ComboBox Grid.Column="0" Grid.Row="0" SelectionChanged="ModesCalculator_SelectionChanged">
+            <ComboBoxItem Content="Обычный"/>
+            <ComboBoxItem Content="Инженерный"/>
+        </ComboBox>
+
+        <TextBlock x:Name="ModeText" Grid.Column="1" Grid.Row="0" 
+                   Grid.ColumnSpan="2" 
+                   FontSize="20" 
+                   VerticalAlignment="Center" 
+                   HorizontalAlignment="Center" 
+                   Foreground="{DynamicResource textColor}">Обычный</TextBlock>
+
+        <!--<ComboBox Grid.Column="4" Grid.Row="0" 
+                  SelectedIndex="0"
+                  Style="{DynamicResource comboBoxStyle}"
+                  SelectionChanged="Theme_SelectionChanged"
+                  >
+            <ComboBoxItem Content="Темная тема"/>
+            <ComboBoxItem Content="Светлая тема"/>
+        </ComboBox>-->
+
+        <ToggleButton Grid.Column="4" Grid.Row="0" IsChecked="False"
+                      Click="ToggleButton_Checked"
+                      Template="{StaticResource tglTemplate}">
+            
+        </ToggleButton>
+    </Grid>
+</Window>
